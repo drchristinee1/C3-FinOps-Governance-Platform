@@ -1,4 +1,4 @@
-# 🧠 C3 FinOps Governance Platform
+# 🧠 RevealFinOps Governance Platform
 
 ## Turning cloud financial signals into engineering action
 
@@ -6,7 +6,7 @@
 
 ## 📌 Overview
 This platform establishes a standardized FinOps operating model across engineering teams, enabling scalable cloud cost governance through automation, ownership, and continuous feedback loops.
-**C3 FinOps Governance Platform** is an engineering-driven FinOps system designed to enforce cloud cost accountability across the full lifecycle of cloud usage, from **pre-deployment demand intake** to **post-deployment variance resolution**.
+**RevealFinOps Governance Platform** is an engineering-driven FinOps system designed to enforce cloud cost accountability across the full lifecycle of cloud usage, from **pre-deployment demand intake** to **post-deployment variance resolution**.
 
 The platform operationalizes FinOps by connecting:
 
@@ -20,7 +20,7 @@ It replaces fragmented workflows (emails, spreadsheets, ad hoc reviews) with a *
 
 ## 🚀 Core Capabilities
 
-### 1. 📝 C3 Intake (Design-Time Governance)
+### 1. 📝 Reveal Intake (Design-Time Governance)
 
 Captures cloud demand *before deployment* and translates it into financial expectations.
 
@@ -37,7 +37,7 @@ Captures cloud demand *before deployment* and translates it into financial expec
 
 ---
 
-### 2. 📊 C3 Variance (Run-Time Governance)
+### 2. 📊 Reveal Variance (Run-Time Governance)
 
 Monitors cloud spend *after deployment* and enforces accountability.
 
@@ -177,7 +177,7 @@ The platform is built as a modular system connecting intake, pricing, data, dete
 flowchart TD
 
 subgraph Intake Layer
-A["User / Engineer"] --> B["C3 Intake UI"]
+A["User / Engineer"] --> B["Reveal Intake UI"]
 B --> C["Intake API & Validation"]
 C --> D["Pricing Engine"]
 D --> E["Approval Workflow"]
@@ -205,7 +205,7 @@ end
 ```
 ## 🔄 End-to-End Flow
 
-1. Engineer submits cloud request via C3 Intake  
+1. Engineer submits cloud request via Reveal Intake  
 2. Pricing engine generates projected cost baseline  
 3. Request is reviewed and approved by FinOps and Finance  
 4. Approved baseline is stored as expected cost  
@@ -251,10 +251,23 @@ end
 
 ## 🧩 Positioning
 
-> C3 transforms FinOps from reporting into an **operational system** — enabling organizations to control cloud cost with the same rigor as application performance and reliability.
+> Reveal transforms FinOps from reporting into an **operational system** — enabling organizations to control cloud cost with the same rigor as application performance and reliability.
 
 ---
+## 🧩 Why This Matters
 
+Reveal transforms FinOps from reactive reporting into a proactive engineering system.
+
+Instead of asking:
+“Why did cost increase?”
+
+The platform enables organizations to:
+- anticipate cost before deployment
+- detect deviations early
+- assign clear ownership
+- drive timely engineering action
+
+This shifts cloud cost management from finance-driven analysis to engineering-driven accountability.
 ## 👤 Author
 
 **Dr. Christine E. Oji**

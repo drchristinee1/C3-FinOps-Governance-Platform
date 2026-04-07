@@ -5,8 +5,8 @@
 ---
 
 ## 📌 Overview
-
-**C3 FinOps Governance Platform** is an engineering-driven FinOps system designed to enforce cloud cost accountability across the full lifecycle of cloud usage — from **pre-deployment demand intake** to **post-deployment variance resolution**.
+This platform establishes a standardized FinOps operating model across engineering teams, enabling scalable cloud cost governance through automation, ownership, and continuous feedback loops.
+**C3 FinOps Governance Platform** is an engineering-driven FinOps system designed to enforce cloud cost accountability across the full lifecycle of cloud usage, from **pre-deployment demand intake** to **post-deployment variance resolution**.
 
 The platform operationalizes FinOps by connecting:
 
@@ -173,32 +173,48 @@ Provides leadership with a clear view of cloud financial health.
 ## 🏗️ Architecture Overview
 
 The platform is built as a modular system connecting intake, pricing, data, detection, and workflow layers.
-
 ```mermaid
 flowchart TD
 
-A[User / Engineer] --> B[C3 Intake UI]
-B --> C[Intake API & Validation]
-C --> D[Pricing Engine]
+subgraph Intake Layer
+A["User / Engineer"] --> B["C3 Intake UI"]
+B --> C["Intake API & Validation"]
+C --> D["Pricing Engine"]
+D --> E["Approval Workflow"]
+E --> F["Approved Baseline Store"]
+end
 
-D --> E[Approval Workflow (Jira / Finance)]
-E --> F[Approved Baseline Store]
+subgraph Data Layer
+H["Cloud Billing Data"] --> G["Cost Data Platform"]
+I["Ownership Metadata"] --> G
+F --> G
+end
 
-F --> G[Cost Data Platform]
+subgraph Governance Layer
+G --> J["Variance Detection Engine"]
+J --> K["Ownership Mapping"]
+K --> L["Action Workflow"]
+end
 
-H[Cloud Billing & Usage Data] --> G
-I[Ownership Metadata] --> G
-
-G --> J[Variance Detection Engine]
-J --> K[Ownership Mapping Engine]
-K --> L[Action Workflow (Jira / Slack)]
-
-L --> M[Owner Response & Resolution]
-M --> N[Feedback Capture]
-
-N --> O[Reporting & Dashboards]
+subgraph Resolution Layer
+L --> M["Owner Response"]
+M --> N["Feedback Capture"]
+N --> O["Reporting & Dashboards"]
+end
 ```
+```
+## 🔄 End-to-End Flow
 
+1. Engineer submits cloud request via C3 Intake  
+2. Pricing engine generates projected cost baseline  
+3. Request is reviewed and approved by FinOps and Finance  
+4. Approved baseline is stored as expected cost  
+5. Actual cloud usage and billing data are ingested  
+6. Variance engine compares actual vs expected  
+7. Ownership is mapped to responsible engineer/team  
+8. Jira ticket is created for investigation or action  
+9. Owner responds with root cause and resolution  
+10. Feedback is captured and used to improve forecasts and governance  
 ---
 
 ## 🧠 Design Principles
